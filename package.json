@@ -1,6 +1,6 @@
 {
   "name": "codex-honcho",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": false,
   "type": "module",
   "description": "Codex adapter for Honcho MCP with local transcript sync",
