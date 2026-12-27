@@ -11,22 +11,23 @@ if [[ -z "$bun_bin" ]]; then
   exit 1
 fi
 
-# Older versions cannot read bun.lock and ignore --production for a local package.
-bun_version="$("$bun_bin" --version)"
-if [[ "$(printf '%s\n' 1.2.0 "$bun_version" | sort -V | head -n 1)" != 1.2.0 ]]; then
-  echo "this installer needs bun 1.2.0 or newer, found $bun_version" >&2
-  exit 1
-fi
-
 # A git checkout has no built commands yet; the published package does.
 if [[ -f "$repo_dir/scripts/build.ts" ]]; then
+  bun_version="$("$bun_bin" --version)"
+  if [[ "$(printf '%s\n' 1.2.0 "$bun_version" | sort -V | head -n 1)" != 1.2.0 ]]; then
+    echo "building from a git checkout needs bun 1.2.0 or newer, found $bun_version" >&2
+    exit 1
+  fi
   (cd "$repo_dir" && "$bun_bin" install --frozen-lockfile && "$bun_bin" run build)
 fi
 
-# The build tools in devDependencies are not needed, and one of them brings its own older zod.
-"$bun_bin" install --global --production "$repo_dir"
-global_bin_dir="$("$bun_bin" pm bin -g)"
-sync_bin="$global_bin_dir/codex-honcho-sync"
+# Quotes a path for ExecStart, where %, $, \ and " are special.
+unit_quote() {
+  printf '"%s"' "$(sed -e 's/[\\"]/\\&/g' -e 's/%/%%/g' -e 's/\$/$$/g' <<< "$1")"
+}
+
+# The service runs the built command in place. A global install of a local folder would add its dev dependencies.
+exec_start="$(unit_quote "$bun_bin") $(unit_quote "$repo_dir/dist/sync-codex-sessions.js")"
 
 mkdir -p "$service_dir"
 cat > "$service_file" <<SERVICE
@@ -36,7 +37,7 @@ After=network-online.target
 
 [Service]
 Type=simple
-ExecStart=$sync_bin --watch --recent 50
+ExecStart=$exec_start --watch --recent 50
 Restart=on-failure
 RestartSec=10
 

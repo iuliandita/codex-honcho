@@ -125,11 +125,16 @@ npx -y --package codex-honcho codex-honcho-sync --watch --recent 50
 pnpm dlx --package codex-honcho codex-honcho-sync --watch --recent 50
 ```
 
-Install a user-level systemd service (needs bun 1.2.0 or newer):
+Install a user-level systemd service, from a checkout (needs Bun 1.2.0 or newer) or from
+the installed package:
 
 ```bash
 ./scripts/install-systemd-user.sh
 ```
+
+The service runs the command from that folder, so keep the folder and run the script again
+after moving it. Versions before 0.1.2 also installed the package globally with its old
+dependencies; `bun remove --global codex-honcho` removes that copy if you do not use it.
 
 The importer stores dedupe state at:
 
