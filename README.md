@@ -14,8 +14,8 @@ Honcho under a `codex` peer and remain searchable across tools.
 
 ## Requirements
 
-- Bun. The package entrypoints are TypeScript files with a Bun shebang, so Bun is
-  still the runtime when launched through `npx`, `pnpm dlx`, or `bunx`.
+- Bun. The package commands have a Bun shebang, so Bun is still the runtime when
+  launched through `npx`, `pnpm dlx`, or `bunx`.
 - Codex CLI
 - A Honcho API key or self-hosted Honcho endpoint
 
@@ -185,3 +185,7 @@ bun install
 bun test
 bun run sync -- --recent 1 --dry-run
 ```
+
+`bun run build` bundles the commands and their dependencies into `dist/`, so the
+published package has no runtime dependencies and ships the versions in `bun.lock`.
+A dependency fix therefore reaches users with the next release.

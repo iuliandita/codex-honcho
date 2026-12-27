@@ -44,5 +44,8 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
 
+      - name: Check the packed package
+        run: bun run check:package
+
       - name: Publish to npm
         run: npm publish

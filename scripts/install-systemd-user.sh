@@ -11,6 +11,11 @@ if [[ -z "$bun_bin" ]]; then
   exit 1
 fi
 
+# A git checkout has no built commands yet; the published package does.
+if [[ -f "$repo_dir/scripts/build.ts" ]]; then
+  (cd "$repo_dir" && "$bun_bin" install --frozen-lockfile && "$bun_bin" run build)
+fi
+
 "$bun_bin" install --global "$repo_dir"
 global_bin_dir="$("$bun_bin" pm bin -g)"
 sync_bin="$global_bin_dir/codex-honcho-sync"

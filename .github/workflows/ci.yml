@@ -32,3 +32,6 @@ jobs:
 
       - name: Audit dependencies
         run: bun audit --audit-level=moderate
+
+      - name: Check the packed package
+        run: bun run check:package
