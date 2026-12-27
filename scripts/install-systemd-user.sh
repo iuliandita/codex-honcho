@@ -10,6 +10,7 @@ if [[ -z "$bun_bin" ]]; then
   echo "bun is required but was not found in PATH" >&2
   exit 1
 fi
+[[ "$bun_bin" == /* ]] || bun_bin="$PWD/$bun_bin"
 
 # A git checkout has no built commands yet; the published package does.
 if [[ -f "$repo_dir/scripts/build.ts" ]]; then
@@ -21,13 +22,20 @@ if [[ -f "$repo_dir/scripts/build.ts" ]]; then
   (cd "$repo_dir" && "$bun_bin" install --frozen-lockfile && "$bun_bin" run build)
 fi
 
-# Quotes a path for ExecStart, where %, $, \ and " are special.
+# Sets `quoted` to a path quoted for ExecStart, where \, ", % and $ are special.
 unit_quote() {
-  printf '"%s"' "$(sed -e 's/[\\"]/\\&/g' -e 's/%/%%/g' -e 's/\$/$$/g' <<< "$1")"
+  quoted="${1//\\/\\\\}"
+  quoted="${quoted//\"/\\\"}"
+  quoted="${quoted//%/%%}"
+  quoted="\"${quoted//\$/\$\$}\""
 }
 
 # The service runs the built command in place. A global install of a local folder would add its dev dependencies.
-exec_start="$(unit_quote "$bun_bin") $(unit_quote "$repo_dir/dist/sync-codex-sessions.js")"
+# systemd allows quotes and dollar signs only in arguments, so env starts bun.
+unit_quote "$bun_bin"
+exec_start="/usr/bin/env $quoted"
+unit_quote "$repo_dir/dist/sync-codex-sessions.js"
+exec_start+=" $quoted"
 
 mkdir -p "$service_dir"
 cat > "$service_file" <<SERVICE
