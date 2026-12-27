@@ -201,7 +201,7 @@ const TOOLS = [
 ];
 
 const server = new Server(
-  { name: "codex-honcho", version: "0.1.2" },
+  { name: "codex-honcho", version: "0.1.1" },
   { capabilities: { tools: {} } },
 );
 
@@ -290,7 +290,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
               observationMode: cfg.observationMode,
               endpoint: { type: "custom", url: cfg.baseUrl },
               shim: "codex-honcho",
-              shimVersion: "0.1.2",
+              shimVersion: "0.1.1",
             },
             null,
             2,
