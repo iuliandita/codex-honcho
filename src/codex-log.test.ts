@@ -10,7 +10,7 @@ describe("parseCodexSessionJsonl", () => {
           type: "session_meta",
           payload: {
             id: "session-1",
-            cwd: "/home/id/work/code/toolkit-environment",
+            cwd: "/home/user/code/sample-project",
             cli_version: "0.125.0",
             base_instructions: { text: "do not import this" },
           },
@@ -35,7 +35,7 @@ describe("parseCodexSessionJsonl", () => {
     );
 
     expect(parsed.meta?.id).toBe("session-1");
-    expect(parsed.meta?.cwd).toBe("/home/id/work/code/toolkit-environment");
+    expect(parsed.meta?.cwd).toBe("/home/user/code/sample-project");
     expect(parsed.events).toHaveLength(2);
     expect(parsed.events[0]).toMatchObject({
       role: "user",
@@ -67,8 +67,8 @@ describe("parseCodexSessionJsonl", () => {
 
 describe("getCodexHonchoSessionName", () => {
   test("uses the codex peer prefix and sanitized cwd basename", () => {
-    expect(getCodexHonchoSessionName("/home/id/work/code/toolkit-environment", "codex")).toBe(
-      "codex-toolkit-environment",
+    expect(getCodexHonchoSessionName("/home/user/code/sample-project", "codex")).toBe(
+      "codex-sample-project",
     );
     expect(getCodexHonchoSessionName("/tmp/a repo!", "codex")).toBe("codex-a-repo");
   });
