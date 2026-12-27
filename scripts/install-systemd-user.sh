@@ -31,9 +31,9 @@ unit_quote() {
 }
 
 # The service runs the built command in place. A global install of a local folder would add its dev dependencies.
-# systemd allows quotes and dollar signs only in arguments, so env starts bun.
+# systemd allows quotes and dollar signs only in arguments, so a shell starts bun. In a unit, $$ is a plain $.
 unit_quote "$bun_bin"
-exec_start="/usr/bin/env $quoted"
+exec_start="/bin/sh -c 'exec \"\$\$0\" \"\$\$@\"' $quoted"
 unit_quote "$repo_dir/dist/sync-codex-sessions.js"
 exec_start+=" $quoted"
 
