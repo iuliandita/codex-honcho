@@ -14,8 +14,8 @@ Honcho under a `codex` peer and remain searchable across tools.
 
 ## Requirements
 
-- Bun. The package entrypoints are TypeScript files with a Bun shebang, so Bun is
-  still the runtime when launched through `npx`, `pnpm dlx`, or `bunx`.
+- Bun. The package commands have a Bun shebang, so Bun is still the runtime when
+  launched through `npx`, `pnpm dlx`, or `bunx`.
 - Codex CLI
 - A Honcho API key or self-hosted Honcho endpoint
 
@@ -125,11 +125,16 @@ npx -y --package codex-honcho codex-honcho-sync --watch --recent 50
 pnpm dlx --package codex-honcho codex-honcho-sync --watch --recent 50
 ```
 
-Install a user-level systemd service:
+Install a user-level systemd service, from a checkout (needs Bun 1.2.0 or newer) or from
+the installed package:
 
 ```bash
 ./scripts/install-systemd-user.sh
 ```
+
+The service runs the command from that folder, so keep the folder and run the script again
+after moving it. Versions before 0.1.2 also installed the package globally with its old
+dependencies; `bun remove --global codex-honcho` removes that copy if you do not use it.
 
 The importer stores dedupe state at:
 
@@ -185,3 +190,9 @@ bun install
 bun test
 bun run sync -- --recent 1 --dry-run
 ```
+
+`bun run build` bundles the commands and their dependencies into `dist/`, so the
+published package has no runtime dependencies and ships the versions in `bun.lock`.
+A dependency fix therefore reaches users with the next release.
+Install from npm or from a checkout: Bun does not build Git dependencies, so
+`bun add github:iuliandita/codex-honcho` installs no commands.

@@ -28,6 +28,7 @@ import { Honcho } from "@honcho-ai/sdk";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
+import { version } from "../package.json";
 import { getServerSessionName } from "./server-session";
 
 const CONFIG_PATH = resolve(homedir(), ".honcho/config.json");
@@ -201,7 +202,7 @@ const TOOLS = [
 ];
 
 const server = new Server(
-  { name: "codex-honcho", version: "0.1.1" },
+  { name: "codex-honcho", version },
   { capabilities: { tools: {} } },
 );
 
@@ -290,7 +291,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
               observationMode: cfg.observationMode,
               endpoint: { type: "custom", url: cfg.baseUrl },
               shim: "codex-honcho",
-              shimVersion: "0.1.1",
+              shimVersion: version,
             },
             null,
             2,

@@ -1,4 +1,5 @@
 node_modules/
+dist/
 
 # Local credentials and generated state
 .env
