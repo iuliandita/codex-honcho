@@ -27,7 +27,7 @@
     "test": "bun test",
     "build": "bun run scripts/build.ts",
     "check:package": "bash scripts/check-package.sh",
-    "prepack": "bun run build",
+    "prepare": "bun run build",
     "prepublishOnly": "bun run check && bun test && bun audit --audit-level=moderate",
     "pack:dry-run": "npm pack --dry-run"
   },

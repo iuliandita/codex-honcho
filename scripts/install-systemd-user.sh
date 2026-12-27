@@ -11,12 +11,20 @@ if [[ -z "$bun_bin" ]]; then
   exit 1
 fi
 
+# Older versions cannot read bun.lock and ignore --production for a local package.
+bun_version="$("$bun_bin" --version)"
+if [[ "$(printf '%s\n' 1.2.0 "$bun_version" | sort -V | head -n 1)" != 1.2.0 ]]; then
+  echo "this installer needs bun 1.2.0 or newer, found $bun_version" >&2
+  exit 1
+fi
+
 # A git checkout has no built commands yet; the published package does.
 if [[ -f "$repo_dir/scripts/build.ts" ]]; then
   (cd "$repo_dir" && "$bun_bin" install --frozen-lockfile && "$bun_bin" run build)
 fi
 
-"$bun_bin" install --global "$repo_dir"
+# The build tools in devDependencies are not needed, and one of them brings its own older zod.
+"$bun_bin" install --global --production "$repo_dir"
 global_bin_dir="$("$bun_bin" pm bin -g)"
 sync_bin="$global_bin_dir/codex-honcho-sync"
 

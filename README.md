@@ -125,7 +125,7 @@ npx -y --package codex-honcho codex-honcho-sync --watch --recent 50
 pnpm dlx --package codex-honcho codex-honcho-sync --watch --recent 50
 ```
 
-Install a user-level systemd service:
+Install a user-level systemd service (needs bun 1.2.0 or newer):
 
 ```bash
 ./scripts/install-systemd-user.sh
