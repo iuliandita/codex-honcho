@@ -189,3 +189,5 @@ bun run sync -- --recent 1 --dry-run
 `bun run build` bundles the commands and their dependencies into `dist/`, so the
 published package has no runtime dependencies and ships the versions in `bun.lock`.
 A dependency fix therefore reaches users with the next release.
+Install from npm or from a checkout: Bun does not build Git dependencies, so
+`bun add github:iuliandita/codex-honcho` installs no commands.
