@@ -10,7 +10,6 @@
       "aiPeer": "codex"
     }
   },
-  "sessionStrategy": "per-directory",
   "sessionPeerPrefix": true,
   "observationMode": "unified"
 }

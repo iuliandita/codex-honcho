@@ -61,7 +61,6 @@ Create `~/.honcho/config.json`:
       "aiPeer": "codex"
     }
   },
-  "sessionStrategy": "per-directory",
   "sessionPeerPrefix": true,
   "observationMode": "unified"
 }
@@ -147,10 +146,14 @@ The importer stores dedupe state at:
 The MCP server and sync process use the same Honcho session name:
 
 ```text
-codex-<cwd-basename>
+<aiPeer>-<cwd-basename>
 ```
 
-For example, a Codex session in `/home/me/code/my-app` becomes:
+Both parts are sanitized: characters other than letters, digits, `_` and `-` become `-`, leading and trailing `-`
+are removed, and an empty result becomes `session`. With `"sessionPeerPrefix": false` the name is only the
+sanitized `<cwd-basename>`.
+
+For example, with `aiPeer` set to `codex`, a session in `/home/me/code/my-app` becomes:
 
 ```text
 codex-my-app
