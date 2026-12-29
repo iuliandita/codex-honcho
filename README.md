@@ -149,8 +149,9 @@ The MCP server and sync process use the same Honcho session name:
 <aiPeer>-<cwd-basename>
 ```
 
-Characters other than letters, digits, `_` and `-` become `-`. With `"sessionPeerPrefix": false` the name is
-only `<cwd-basename>`.
+Both parts are sanitized: characters other than letters, digits, `_` and `-` become `-`, leading and trailing `-`
+are removed, and an empty result becomes `session`. With `"sessionPeerPrefix": false` the name is only the
+sanitized `<cwd-basename>`.
 
 For example, with `aiPeer` set to `codex`, a session in `/home/me/code/my-app` becomes:
 
